@@ -1,6 +1,8 @@
 # dev-cli playground
 
 Conformance fixture for [`antonve/dev-cli`](https://github.com/antonve/dev-cli).
+
+Development previews use Envoy Gateway and require dev-cli v0.13.0 or newer.
 It contains three intentionally small Bazel-owned deployables and all default
 development-cluster manifests under `k8s/dev`.
 
