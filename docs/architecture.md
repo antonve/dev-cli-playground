@@ -36,16 +36,17 @@ Deployment. Image locations are not embedded in Bazel rules or workload specs.
 
 ## Routing boundary
 
-Homelab owns Envoy Gateway and a shared Gateway. The playground declares only
-its base HTTPRoutes and an ingress pointing at the platform gateway Service.
-The CLI declares temporary, labeled HTTPRoutes for each active branch.
+Homelab owns the outer Envoy edge and the shared routing Gateway. The
+playground declares the inner base HTTPRoutes. dev-cli creates labeled
+HTTPRoutes for each active branch.
 
 For browser traffic, a branch route matches `<route>.dev-cli-playground.dev.lab` and
 replaces `x-dev-branch` with the validated route key. Base routes remove any
-browser-supplied routing header. dev-cli creates one owner-scoped Ingress and
-Lab CA certificate per branch; deleting the Ingress removes its owned Certificate
-and Secret. v0.9 requires the issuer and selects only by hostname.
-The base hostname retains base routing; deleted branch hosts return 404. Every service gets its own
+browser-supplied routing header. dev-cli v0.13.0 creates a branch ListenerSet
+and Lab CA Certificate, an HTTP to HTTPS redirect, and a route to the shared
+routing Gateway. The lifecycle marker owns the ListenerSet and Certificate.
+cert-manager removes the TLS Secret with the Certificate.
+The base hostname serves the base workloads. Every service gets its own
 branch route, so its backend independently points to the overlay Service or the
 always-running base Service.
 

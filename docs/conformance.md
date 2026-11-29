@@ -20,7 +20,7 @@ Synced and Healthy and all three base Deployments are Ready. Base workloads and
 routes stay Argo-owned; conformance environments use distinct CLI owners and
 are removed with their matching `dev down --owner <owner>`.
 
-With dev-cli v0.9+, `dev up` and `dev url --owner <owner>` print
+With dev-cli v0.13.0 or newer, `dev up` and `dev url --owner <owner>` print
 `https://<route>.dev-cli-playground.dev.lab/`. Open that hostname in a fresh
 browser profile with no selection cookies. Two owners can share one profile;
 each host replaces forged routing headers and selects its own internal hop.
@@ -49,12 +49,12 @@ and image digest before/after to prove live binary sync. Base and B stay unchang
 
 `dev status` reports owner, branch URLs, workloads, routing/sync health and expiry.
 `dev down --owner <owner>` must remove only that owner's routing and workloads;
-the deleted host returns 404 and no branch Ingress, Certificate or TLS Secret
-remains. Expiry cleanup must satisfy the same checks and preserve the other owner.
+the branch URL must stop serving and its HTTPRoutes, ListenerSet, Certificate
+and TLS Secret must be gone. Expiry cleanup must satisfy the same checks and
+preserve the other owner.
 Require a Synced/Healthy Argo base before and after the run.
 
 ## Upgrade
 
-Use dev-cli v0.9.0 or newer. Stop older loops and rerun up with the same owner
-or tear them down; legacy public cookie routes remain until that step. The
-configuration has the required issuer and omits the retired cookieName key.
+Use dev-cli v0.13.0 or newer. Tear down previews created in Ingress mode using
+their original checkout and owner, then start them with the updated configuration.
