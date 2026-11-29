@@ -1,0 +1,92 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: dev-cli-playground-envoy-tls
+  namespace: dev-cli-playground
+spec:
+  dnsNames: [dev-cli-playground.dev.lab]
+  secretName: dev-cli-playground-envoy-tls
+  issuerRef:
+    name: lab-ca-acme
+    kind: ClusterIssuer
+    group: cert-manager.io
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: dev-cli-playground-edge
+  namespace: dev-cli-playground
+spec:
+  parentRef:
+    group: gateway.networking.k8s.io
+    kind: Gateway
+    name: talos-dev-edge
+    namespace: envoy-gateway-system
+  listeners:
+    - name: http
+      hostname: dev-cli-playground.dev.lab
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: Same
+    - name: https
+      hostname: dev-cli-playground.dev.lab
+      protocol: HTTPS
+      port: 443
+      allowedRoutes:
+        namespaces:
+          from: Same
+      tls:
+        certificateRefs:
+          - name: dev-cli-playground-envoy-tls
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: dev-cli-playground-envoy-redirect
+  namespace: dev-cli-playground
+spec:
+  parentRefs:
+    - name: dev-cli-playground-edge
+      kind: ListenerSet
+      sectionName: http
+  hostnames: [dev-cli-playground.dev.lab]
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            statusCode: 308
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: dev-cli-playground-envoy
+  namespace: dev-cli-playground
+spec:
+  parentRefs:
+    - name: dev-cli-playground-edge
+      kind: ListenerSet
+      sectionName: https
+  hostnames: [dev-cli-playground.dev.lab]
+  rules:
+    - backendRefs:
+        - name: dev-cli-playground-gateway
+          namespace: envoy-gateway-system
+          port: 80
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: dev-cli-playground-envoy
+  namespace: dev-cli-playground
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: dev-cli-playground-envoy
+  timeout:
+    http:
+      requestTimeout: 0s
+      streamIdleTimeout: 3600s

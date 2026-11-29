@@ -5,6 +5,7 @@ resources:
   - workloads.yaml
   - routing.yaml
   - ingress.yaml
+  - envoy.yaml
 images:
   - name: hello-web
     newName: registry.dev.lab/dev-cli-playground/hello-web
