@@ -3,10 +3,14 @@
   "namespace": "dev-cli-playground",
   "registry": "registry.dev.lab/dev-cli-playground",
   "ingressHost": "dev-cli-playground.dev.lab",
-  "ingressClass": "nginx",
+  "hostTLS": "listenerSet",
+  "edgeGatewayName": "talos-dev-edge",
+  "edgeGatewayNamespace": "envoy-gateway-system",
+  "edgeGatewayHTTPSection": "playground-branches",
+  "edgeBackendService": "dev-cli-playground-gateway",
   "gatewayName": "dev-cli-playground",
   "gatewayNamespace": "envoy-gateway-system",
   "ttl": "8h",
   "metadataQuery": "kind(dev_deployable, //...)",
-  "clusterIssuer": "lab-ca-acme"
+  "clusterIssuer": "lab-ca-dev-envoy"
 }

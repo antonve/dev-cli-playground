@@ -1,8 +1,10 @@
 # dev-cli playground
 
 Conformance fixture for [`antonve/dev-cli`](https://github.com/antonve/dev-cli).
-It contains three intentionally small Bazel-owned deployables and all default
-development-cluster manifests under `k8s/dev`.
+
+The repository contains three Bazel-owned deployables and the development
+cluster manifests under `k8s/dev`. Development previews use Envoy Gateway
+and require dev-cli v0.13.0 or newer.
 
 ```sh
 pnpm install --frozen-lockfile
