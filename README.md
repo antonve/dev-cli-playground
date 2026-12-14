@@ -2,9 +2,10 @@
 
 Conformance fixture for [`antonve/dev-cli`](https://github.com/antonve/dev-cli).
 
-The repository contains three Bazel-owned deployables and the development
-cluster manifests under `k8s/dev`. Development previews use Envoy Gateway
-and require dev-cli v0.13.0 or newer.
+The repository contains three Bazel-owned deployables and the manifests
+for the `dev-cli-playground` namespace on the homelab production Talos
+cluster under `k8s/dev`. Development previews use Envoy Gateway and require
+dev-cli v0.13.0 or newer.
 
 ```sh
 pnpm install --frozen-lockfile

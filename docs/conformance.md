@@ -13,7 +13,7 @@ kubectl kustomize k8s/dev >/dev/null
 
 ## Base and routing checks
 
-The default configuration targets `homelab-talos-dev`. The Homelab Talos root
+The default configuration targets `homelab-talos-prod`. The Homelab Talos root
 owns the playground Argo Application, which deploys `k8s/dev` using promoted
 CI image digests. Before starting branch checks, confirm the Application is
 Synced and Healthy and all three base Deployments are Ready. Base workloads and
@@ -21,7 +21,7 @@ routes stay Argo-owned; conformance environments use distinct CLI owners and
 are removed with their matching `dev down --owner <owner>`.
 
 With dev-cli v0.13.0 or newer, `dev up` and `dev url --owner <owner>` print
-`https://<route>.dev-cli-playground.dev.lab/`. Open that hostname in a fresh
+`https://<route>.dev-cli-playground.lab/`. Open that hostname in a fresh
 browser profile with no selection cookies. Two owners can share one profile;
 each host replaces forged routing headers and selects its own internal hop.
 The Lab CA certificate must validate without bypass in curl.
