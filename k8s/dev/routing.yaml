@@ -22,7 +22,7 @@ metadata:
 spec:
   parentRefs:
     - {name: dev-cli-playground, namespace: envoy-gateway-system}
-  hostnames: [dev-cli-playground.dev.lab]
+  hostnames: [dev-cli-playground.lab]
   rules:
     - matches:
         - path: {type: PathPrefix, value: /api}
@@ -44,7 +44,7 @@ metadata:
 spec:
   parentRefs:
     - {name: dev-cli-playground, namespace: envoy-gateway-system}
-  hostnames: [dev-cli-playground.dev.lab]
+  hostnames: [dev-cli-playground.lab]
   rules:
     - matches:
         - path: {type: PathPrefix, value: /}

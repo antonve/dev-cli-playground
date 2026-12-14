@@ -8,7 +8,7 @@ import urllib.request
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--host", default="https://dev-cli-playground.dev.lab")
+    parser.add_argument("--host", default="https://dev-cli-playground.lab")
     for key in ("a", "b"):
         parser.add_argument(f"--route-{key}", required=True)
         parser.add_argument(f"--branch-{key}", required=True)

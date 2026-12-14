@@ -1,10 +1,10 @@
 {
-  "kubeContext": "homelab-talos-dev",
+  "kubeContext": "homelab-talos-prod",
   "namespace": "dev-cli-playground",
-  "registry": "registry.dev.lab/dev-cli-playground",
-  "ingressHost": "dev-cli-playground.dev.lab",
+  "registry": "registry-dev.lab/dev-cli-playground",
+  "ingressHost": "dev-cli-playground.lab",
   "hostTLS": "listenerSet",
-  "edgeGatewayName": "talos-dev-edge",
+  "edgeGatewayName": "talos-prod-edge",
   "edgeGatewayNamespace": "envoy-gateway-system",
   "edgeGatewayHTTPSection": "playground-branches",
   "edgeBackendService": "dev-cli-playground-gateway",
@@ -12,5 +12,5 @@
   "gatewayNamespace": "envoy-gateway-system",
   "ttl": "8h",
   "metadataQuery": "kind(dev_deployable, //...)",
-  "clusterIssuer": "lab-ca-dev-envoy"
+  "clusterIssuer": "lab-ca-prod-envoy"
 }

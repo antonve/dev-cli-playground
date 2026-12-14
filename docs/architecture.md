@@ -15,7 +15,7 @@ Bazel graph and publishes both `latest` and `sha-<commit>` tags:
 
 The same run retains Docker-compatible image archives for seven days. The
 Homelab release gate promotes those exact CI outputs to the private development
-registry as `registry.dev.lab/dev-cli-playground/<service>:latest`; the hosted
+registry as `registry-dev.lab/dev-cli-playground/<service>:latest`; the hosted
 runner does not receive private-Lab network access. GHCR remains the CI build
 record, while the cluster pulls anonymously from its dedicated Zot registry.
 
@@ -40,7 +40,7 @@ Homelab owns the outer Envoy edge and the shared routing Gateway. The
 playground declares the inner base HTTPRoutes. dev-cli creates labeled
 HTTPRoutes for each active branch.
 
-For browser traffic, a branch route matches `<route>.dev-cli-playground.dev.lab` and
+For browser traffic, a branch route matches `<route>.dev-cli-playground.lab` and
 replaces `x-dev-branch` with the validated route key. Base routes remove any
 browser-supplied routing header. dev-cli v0.13.0 creates a branch ListenerSet
 and Lab CA Certificate, an HTTP to HTTPS redirect, and a route to the shared
